@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-100 to-blue-100">
+  <div class="bg-white shadow-xl rounded-2xl p-10 w-full max-w-md border border-gray-200">
+    
+    <!-- Title -->
+    <h2 class="text-3xl font-extrabold text-center mb-6 text-gray-800">🔑 Login</h2>
+    
+    <!-- Form -->
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" class="w-full border rounded px-3 py-2" required>
+      <input type="password" name="password" placeholder="Password" class="w-full border rounded px-3 py-2" required>
+
+      <button type="submit" 
+              class="w-full mt-4 bg-blue-600 text-white py-3 rounded-full font-semibold shadow-md hover:bg-blue-700 hover:scale-105 transition">
+        Login
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <hr class="flex-grow border-gray-300">
+      <span class="mx-4 text-gray-500">or</span>
+      <hr class="flex-grow border-gray-300">
+    </div>
+
+    <!-- Google Login -->
+    <a href="{% url 'social:begin' 'google-oauth2' %}" 
+       class="w-full flex items-center justify-center bg-red-500 text-white py-3 rounded-full font-semibold shadow-md hover:bg-red-600 hover:scale-105 transition">
+      Sign in with Google
+    </a>
+
+    <!-- Register Link -->
+    <p class="text-center mt-6 text-gray-600">
+      Don’t have an account? 
+      <a href="{% url 'register' %}" class="text-blue-600 font-semibold hover:underline">Register</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

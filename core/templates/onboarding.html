@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-12 max-w-2xl mx-auto">
+  <h2 class="text-2xl font-bold mb-6">🎯 Choose Your Focus</h2>
+  
+  <form method="post" class="space-y-6 bg-white p-6 rounded-2xl shadow">
+    {% csrf_token %}
+
+    <!-- Select course -->
+    <label class="block">
+      <span class="font-semibold">Select a Course</span>
+      <select name="course_id" required class="w-full mt-2 border rounded-lg p-2">
+        {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.name }}</option>
+        {% empty %}
+          <option disabled>No courses available</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <!-- Reason -->
+    <label class="block">
+      <span class="font-semibold">Why do you want to focus on this?</span>
+      <textarea name="why_reason" rows="3" required
+        class="w-full mt-2 border rounded-lg p-2"
+        placeholder="e.g., I want to improve my career..."></textarea>
+    </label>
+
+    <!-- Submit -->
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">
+      Save & Continue
+    </button>
+  </form>
+</section>
+{% endblock %}

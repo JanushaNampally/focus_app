@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Flow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-gray-700 to-blue-800 text-white shadow-md">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="{% url 'home' %}" class="text-2xl font-bold flex items-center gap-2 hover:scale-105 transition">
+        📘 Focus Flow
+      </a>
+      <ul class="flex space-x-6 text-lg font-medium">
+        <li><a href="{% url 'home' %}" class="hover:text-blue-300 hover:underline transition">Home</a></li>
+        <li><a href="{% url 'course_list' %}" class="hover:text-blue-300 hover:underline transition">Courses</a></li>
+        <li><a href="{% url 'channel_list' %}" class="hover:text-blue-300 hover:underline transition">Channels</a></li>
+        <li><a href="{% url 'dashboard' %}" class="hover:text-blue-300 hover:underline transition">Dashboard</a></li>
+        <li><a href="{% url 'login' %}" class="hover:text-blue-300 hover:underline transition">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 text-center py-4 mt-10">
+    <p>&copy; {{ current_year }} Focus Flow. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

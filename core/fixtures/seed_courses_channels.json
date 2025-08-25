@@ -1,0 +1,18 @@
+[
+  {
+    "model": "core.course",
+    "pk": 1,
+    "fields": {
+      "name": "Python Basics",
+      "description": "Learn Python step by step"
+    }
+  },
+  {
+    "model": "core.channel",
+    "pk": 1,
+    "fields": {
+      "name": "FreeCodeCamp",
+      "url": "https://youtube.com/@freecodecamp"
+    }
+  }
+]

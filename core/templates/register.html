@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="flex justify-center items-center py-20">
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md text-center">
+    <h2 class="text-3xl font-bold mb-6">📝 Sign Up</h2>
+
+    <!-- Google Sign Up Button -->
+    <a href="{% url 'social:begin' 'google-oauth2' %}" 
+       class="w-full flex items-center justify-center gap-3 bg-red-500 text-white py-3 rounded-full shadow hover:bg-red-600 transition">
+      <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-6 h-6">
+      Sign up with Google
+    </a>
+
+    <p class="text-center mt-6 text-gray-600">Already have an account? 
+      <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Login</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

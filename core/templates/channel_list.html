@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto mt-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Recommended Channels</h2>
+    <ul class="space-y-4">
+        {% for channel in channels %}
+        <li class="bg-white p-5 rounded-xl shadow flex justify-between items-center hover:bg-gray-50 transition">
+            <span class="font-medium text-gray-700">{{ channel.name }}</span>
+            <a href="{{ channel.url }}" target="_blank"
+               class="text-blue-600 hover:underline">Visit</a>
+        </li>
+        {% empty %}
+        <p class="text-gray-600">No recommended channels available yet.</p>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
+core/templates/channel_list.html
