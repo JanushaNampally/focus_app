@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - FocusTube{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-4 gap-6">
+  <aside class="md:col-span-1 bg-slate-800 rounded-2xl p-6 h-fit">
+    <h2 class="text-xl font-semibold text-blue-400 mb-4">Menu</h2>
+    <nav class="flex flex-col space-y-3">
+      <a href="{% url 'focus' %}" class="hover:text-blue-400">🎯 Focus Mode</a>
+      <a href="{% url 'course_list' %}" class="hover:text-blue-400">📚 Courses</a>
+      <a href="{% url 'channel_list' %}" class="hover:text-blue-400">📺 Channels</a>
+    </nav>
+  </aside>
+
+  <main class="md:col-span-3 space-y-8">
+    <div>
+      <h1 class="text-3xl font-bold mb-2">Welcome back, {{ user.username }} 👋</h1>
+      <p class="text-slate-400">Stay consistent. Build your streak.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-slate-800 p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-2">🔥 Motivation</h3>
+        <p class="text-slate-400 italic">"{{ quote.text|default:'Keep your eyes on the goal, not the distractions.' }}"</p>
+      </div>
+      <div class="bg-slate-800 p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-2">📅 Streak</h3>
+        <p class="text-3xl font-bold text-blue-400">{{ streak.current_streak|default:0 }}</p>
+      </div>
+      <div class="bg-slate-800 p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-2">📚 Course</h3>
+        <p class="text-slate-400">{{ course|default:'No course selected yet' }}</p>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold mb-4">Recommended Videos</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {% for video in videos %}
+        <a href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank"
+           class="bg-slate-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition">
+          <img src="{{ video.thumbnail }}" alt="{{ video.title }}" class="w-full h-40 object-cover">
+          <div class="p-3 text-sm font-medium">{{ video.title }}</div>
+        </a>
+        {% empty %}
+        <p class="text-slate-500">No videos found yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

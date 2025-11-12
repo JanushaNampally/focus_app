@@ -1,15 +1,32 @@
 {% extends 'base.html' %}
-{% load static %}
-
+{% block title %}Focus Mode - FocusTube{% endblock %}
 {% block content %}
-<div class="flex flex-col items-center justify-center min-h-[70vh] text-center">
-  <h2 class="text-3xl font-bold text-gray-800 mb-4">Focus Mode</h2>
-  <p class="text-gray-600 mb-6">Stay distraction-free and concentrate on your goals.</p>
-  <button id="startFocusBtn"
-          class="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg hover:bg-blue-700 transition">
-    Start Focus Session
-  </button>
-  <p id="timer" class="mt-6 text-2xl font-semibold text-gray-700 hidden">25:00</p>
+<div class="flex flex-col items-center justify-center text-center min-h-screen bg-gradient-to-r from-blue-700 to-indigo-800">
+  <h1 class="text-4xl font-bold mb-4">Focus Mode</h1>
+  <p class="text-lg mb-6 text-slate-200">Stay locked in. Don’t leave until your timer completes.</p>
+
+  <div id="timer" class="text-6xl font-bold mb-8">25:00</div>
+
+  <div class="space-x-4">
+    <button id="startBtn" class="bg-green-500 hover:bg-green-600 px-6 py-3 rounded-lg text-white font-semibold">Start</button>
+    <button id="stopBtn" class="bg-red-500 hover:bg-red-600 px-6 py-3 rounded-lg text-white font-semibold">Stop</button>
+  </div>
 </div>
-<script src="{% static 'js/lock.js' %}"></script>
+
+<script>
+let timer, seconds = 1500;
+function updateTimer(){
+  const m = Math.floor(seconds/60).toString().padStart(2,'0');
+  const s = (seconds%60).toString().padStart(2,'0');
+  document.getElementById('timer').innerText = `${m}:${s}`;
+}
+document.getElementById('startBtn').onclick = () => {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if(seconds>0){ seconds--; updateTimer(); }
+  },1000);
+};
+document.getElementById('stopBtn').onclick = () => clearInterval(timer);
+updateTimer();
+</script>
 {% endblock %}

@@ -1,6 +1,8 @@
 // lock.js - focus timer script
 let timer;
 let timeLeft = 1500; // default 25 mins
+let interrupted = false;
+
 const timerDisplay = document.getElementById("timer");
 const startBtn = document.getElementById("startBtn");
 const resetBtn = document.getElementById("resetBtn");
@@ -39,3 +41,26 @@ if (resetBtn) resetBtn.addEventListener("click", resetTimer);
 
 // Initialize
 updateDisplay();
+
+
+// pause on tab switch
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    // user left the tab
+    if (timer) {
+      // pause and mark interrupted
+      clearInterval(timer);
+      timer = null;
+      interrupted = true;
+      alert("You left the page — session paused. Come back to resume your streak.");
+      // optionally send an AJAX call to record interruption
+      fetch('/api/session/interrupted/', { method: 'POST', credentials: 'same-origin' });
+    }
+  } else {
+    // user returned
+    if (interrupted) {
+      // show option to resume
+      if (confirm("Resume session?")) startTimer();
+    }
+  }
+});

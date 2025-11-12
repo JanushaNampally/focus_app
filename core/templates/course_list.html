@@ -1,20 +1,16 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
-<div class="max-w-4xl mx-auto mt-10">
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">Available Courses</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for course in courses %}
-        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
-            <h3 class="text-xl font-semibold text-gray-700">{{ course.name }}</h3>
-            <p class="text-gray-600 mt-2">{{ course.description|truncatewords:20 }}</p>
-            <a href="{% url 'dashboard' %}" 
-               class="inline-block mt-4 text-blue-600 font-medium hover:underline">
-                View Course →
-            </a>
-        </div>
-        {% empty %}
-        <p class="text-gray-600">No courses available yet.</p>
-        {% endfor %}
-    </div>
+<div class="p-8">
+  <h2 class="text-2xl font-bold mb-4">Available Courses</h2>
+  <ul class="space-y-3">
+    {% for course in courses %}
+      <li class="bg-white p-4 rounded-lg shadow">
+        <h3 class="font-semibold">{{ course.name }}</h3>
+        <a href="{% url 'focus' %}?id={{ course.id }}" class="text-indigo-600 hover:underline">Open</a>
+      </li>
+    {% empty %}
+      <li class="text-gray-500">No courses found.</li>
+    {% endfor %}
+  </ul>
 </div>
 {% endblock %}

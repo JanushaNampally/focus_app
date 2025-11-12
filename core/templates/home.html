@@ -1,40 +1,10 @@
-
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
-<!-- Hero Section -->
-<section class="bg-gradient-to-r from-gray-700 to-blue-800 text-white py-20">
-  <div class="container mx-auto flex flex-col md:flex-row items-center px-6">
-    <!-- Left -->
-    <div class="flex-1 text-center md:text-left">
-      <h1 class="text-5xl font-extrabold mb-4">Stay Focused.<br> Achieve Your Goals.</h1>
-      <p class="text-lg mb-6">Boost your productivity with Focus Flow – your smart study companion.</p>
-      <a href="{% url 'course_list' %}" 
-         class="px-8 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition">
-         🚀 Start Learning
-      </a>
-    </div>
-    <!-- Right -->
-    <div class="flex-1 mt-10 md:mt-0">
-      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Focus Illustration" class="w-80 mx-auto">
-    </div>
-  </div>
-</section>
-
-<!-- Features Section -->
-<section class="py-16 bg-gray-100">
-  <div class="container mx-auto grid md:grid-cols-3 gap-8 text-center">
-    <div class="bg-white p-6 rounded-2xl shadow">
-      <h3 class="text-xl font-bold mb-2 text-blue-800">📚 Track Courses</h3>
-      <p class="text-gray-700">Stay on top of your learning journey with structured courses.</p>
-    </div>
-    <div class="bg-white p-6 rounded-2xl shadow">
-      <h3 class="text-xl font-bold mb-2 text-blue-800">🔥 Build Streaks</h3>
-      <p class="text-gray-700">Stay consistent and motivated with daily progress tracking.</p>
-    </div>
-    <div class="bg-white p-6 rounded-2xl shadow">
-      <h3 class="text-xl font-bold mb-2 text-blue-800">🤝 Join Channels</h3>
-      <p class="text-gray-700">Connect with study groups and stay accountable.</p>
-    </div>
-  </div>
-</section>
+<div class="flex flex-col items-center justify-center text-center py-20 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
+  <h1 class="text-5xl font-bold mb-6">Welcome to FocusTube 🚀</h1>
+  <p class="text-xl mb-8">Learn distraction-free, stay consistent, and build your streaks!</p>
+  <a href="{% url 'register' %}" class="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500">
+    Get Started
+  </a>
+</div>
 {% endblock %}
