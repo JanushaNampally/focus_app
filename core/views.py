@@ -7,75 +7,115 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 import json
+
 from .models import SessionLog, Streak, MotivationalQuote
-from .utils.youtube import search_educational_videos
+from django.shortcuts import render
 
+def home(request):
+    return render(request, ' templates/home.html')
 
-# Home Page
+# The YouTube utility is optional at import time (avoid import-time errors)
+try:
+    from .utils.youtube import search_educational_videos
+except Exception:
+    # If that module is missing or broken, fall back to a safe stub.
+    def search_educational_videos(query, max_results=6):
+        return []
+
+from django.contrib.auth import authenticate, login
+from django.shortcuts import render, redirect
+from django.contrib import messages
+
+def user_login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')  # or wherever you want
+        else:
+            messages.error(request, 'Invalid username or password.')
+    return render(request, 'login.html')
+
+def toggle_theme(request):
+    current = request.session.get('theme', 'light')
+    request.session['theme'] = 'dark' if current == 'light' else 'light'
+    return redirect(request.META.get('HTTP_REFERER', '/'))
+
 def home(request):
     return render(request, "home.html")
 
-
-# Register
+# -------------------------
+# Auth: register / login / logout
+# -------------------------
 def register(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password1 = request.POST.get('password1')
+        password2 = request.POST.get('password2')
 
-        if User.objects.filter(username=username).exists():
-            messages.error(request, 'Username already exists!')
+        # Basic validation
+        if not username or not password1:
+            messages.error(request, "Please provide a username and password.")
             return redirect('register')
 
-        user = User.objects.create_user(username=username, email=email, password=password)
+        if password1 != password2:
+            messages.error(request, "Passwords do not match.")
+            return redirect('register')
+
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists.")
+            return redirect('register')
+
+        user = User.objects.create_user(username=username, email=email, password=password1)
         user.save()
 
-        # Authenticate before login
-        authenticated_user = authenticate(request, username=username, password=password)
-        if authenticated_user is not None:
-            login(request, authenticated_user)
-            messages.success(request, f'Welcome, {username}!')
+        # authenticate & login
+        user_auth = authenticate(request, username=username, password=password1)
+        if user_auth:
+            login(request, user_auth)
+            messages.success(request, f"Welcome, {username}!")
             return redirect('onboarding')
         else:
-            messages.error(request, 'Account created, but login failed.')
+            messages.success(request, "Account created. Please log in.")
             return redirect('login')
 
     return render(request, "register.html")
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
 
-
-# Login
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            messages.success(request, f'Welcome back, {username}!')
-            return redirect('dashboard')
+            return redirect('home')
         else:
             messages.error(request, 'Invalid username or password.')
-            return redirect('login')
+            return render(request, 'login.html')   # ✅ Fixed here
+    return render(request, 'login.html')
 
-    return render(request, "login.html")
 
-
-# Logout
 def logout_view(request):
     logout(request)
-    messages.info(request, 'You have been logged out.')
+    messages.info(request, "You have been logged out.")
     return redirect('home')
 
-
-# Dashboard
+# -------------------------
+# Dashboard and content
+# -------------------------
 @login_required
 def dashboard(request):
     user = request.user
     profile = getattr(user, 'profile', None)
     course = getattr(profile, 'course', '') if profile else ''
-    videos, quote = [], None
-
+    videos = []
     if course:
         try:
             videos = search_educational_videos(course, max_results=6)
@@ -83,7 +123,6 @@ def dashboard(request):
             videos = []
 
     quote = MotivationalQuote.objects.order_by('?').first()
-
     context = {
         'course': course,
         'videos': videos,
@@ -93,9 +132,9 @@ def dashboard(request):
     return render(request, "core/dashboard.html", context)
 
 
-# Course List
 @login_required
 def course_list(request):
+    # Static list for now; you can replace with DB-backed courses later
     courses = [
         {"name": "Python Basics", "id": 1},
         {"name": "Data Science", "id": 2},
@@ -104,7 +143,6 @@ def course_list(request):
     return render(request, "course_list.html", {"courses": courses})
 
 
-# Channels
 @login_required
 def channel_list(request):
     channels = [
@@ -115,20 +153,14 @@ def channel_list(request):
     return render(request, "channel_list.html", {"channels": channels})
 
 
-# Focus Page
 @login_required
 def focus(request):
     course_id = request.GET.get("id", "1")
-    course_map = {
-        "1": "Python Basics",
-        "2": "Data Science",
-        "3": "Machine Learning",
-    }
+    course_map = {"1": "Python Basics", "2": "Data Science", "3": "Machine Learning"}
     course_name = course_map.get(course_id, "Unknown")
     return render(request, "focus.html", {"course_name": course_name})
 
 
-# Onboarding
 @login_required
 def onboarding(request):
     if request.method == "POST":
@@ -137,11 +169,12 @@ def onboarding(request):
         request.session["goal"] = goal
         request.session["motivation"] = motivation
         return redirect("dashboard")
-
     return render(request, "onboarding.html")
 
 
-# Session API
+# -------------------------
+# Session API endpoints
+# -------------------------
 @require_POST
 @login_required
 def session_start(request):
@@ -165,8 +198,9 @@ def session_complete(request):
     try:
         body = json.loads(request.body or '{}')
         completed = body.get('completed', True)
-    except:
+    except Exception:
         completed = True
+
     sl = SessionLog.objects.filter(user=request.user, end_time__isnull=True).order_by('-start_time').first()
     if sl:
         sl.end_time = timezone.now()
